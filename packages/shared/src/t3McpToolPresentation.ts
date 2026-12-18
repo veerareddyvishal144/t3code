@@ -488,6 +488,31 @@ const T3_MCP_TOOL_DEFINITIONS = {
   send_to_user: tool(["Send", "Sending", "Sent", "a message"], "send-to-user"),
   t3_feedback: tool(["Write", "Writing", "Wrote", "T3 feedback"], "feedback"),
   tool_search: tool(["Search", "Searching", "Searched", "T3 tools"], "tool-search"),
+  t3_thread_verify_inspect: tool(
+    ["Inspect", "Inspecting", "Inspected", "thread verification"],
+    "thread-read",
+  ),
+  t3_thread_verify: tool(["Verify", "Verifying", "Verified", "thread work"], "thread-read"),
+  t3_blame_file: tool(["Blame", "Blaming", "Blamed", "a file"], "thread-read"),
+  t3_checkpoint_timeline: tool(["List", "Listing", "Listed", "checkpoints"], "thread-read"),
+  t3_checkpoint_restore: tool(["Restore", "Restoring", "Restored", "a checkpoint"], "thread-read"),
+  t3_call_snapshot: tool(["Read", "Reading", "Read", "a call conversation"], "thread-read"),
+  t3_call_send: tool(["Send", "Sending", "Sent", "a thread message"], "thread-send"),
+  t3_call_respond: tool(
+    ["Answer", "Answering", "Answered", "a pending request"],
+    "question-respond",
+  ),
+  t3_cloud_sessions_list: tool(["List", "Listing", "Listed", "cloud sessions"], "thread-list"),
+  t3_cloud_session_start: tool(
+    ["Start", "Starting", "Started", "a cloud session"],
+    "thread-create",
+  ),
+  t3_cloud_session_steer: tool(["Steer", "Steering", "Steered", "a cloud session"], "thread-send"),
+  t3_multi_repo_discover: tool(
+    ["Discover", "Discovering", "Discovered", "workspace repositories"],
+    "project-read",
+  ),
+  t3_multi_repo_diff: tool(["Read", "Reading", "Read", "multi-repo changes"], "thread-read"),
 } satisfies Record<string, T3McpToolDefinition>;
 
 /** Every T3 MCP tool with row and summary copy; the server type-checks its toolkits against it. */

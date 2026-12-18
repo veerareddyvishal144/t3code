@@ -1,3 +1,22 @@
+import { WorkbenchError, CallSnapshot } from "./workbench.ts";
+import { ProviderApprovalDecision } from "./providerPolicy.ts";
+import { RuntimeRequestId } from "./baseSchemas.ts";
+import { VerifyBundle, VerifyPlan } from "./proofOfWork.ts";
+import {
+  BlameFileRequest,
+  FileProvenance,
+  GetTimelineRequest,
+  CheckpointTimeline,
+  RestoreCheckpointRequest,
+  RestoreCheckpointResponse,
+} from "./agentBlame.ts";
+import {
+  MultiRepoWorkspace,
+  WorkspaceMember,
+  MultiRepoDiff,
+  CreateWorktreesResult,
+} from "./multiRepo.ts";
+import { CloudSession, CloudSessionId, CloudSessionProvider } from "./cloudSessions.ts";
 import {
   OrchestrationV2SearchThreadError,
   OrchestrationV2SearchThreadInput,
@@ -532,6 +551,23 @@ import { VcsError } from "./vcs.ts";
 import { Project, ProjectMutation, ProjectMutationError } from "./project.ts";
 
 export const WS_METHODS = {
+  proofInspect: "proof.inspect",
+  proofRun: "proof.run",
+  agentBlameFile: "agentBlame.file",
+  agentBlameTimeline: "agentBlame.timeline",
+  agentBlameRestore: "agentBlame.restore",
+  multiRepoDiscover: "multiRepo.discover",
+  multiRepoSave: "multiRepo.save",
+  multiRepoDiff: "multiRepo.diff",
+  multiRepoWorktrees: "multiRepo.worktrees",
+  cloudSessionsList: "cloudSessions.list",
+  cloudSessionsStart: "cloudSessions.start",
+  cloudSessionsSteer: "cloudSessions.steer",
+  cloudSessionsForget: "cloudSessions.forget",
+  callSnapshot: "call.snapshot",
+  callSend: "call.send",
+  callRespond: "call.respond",
+
   projectsListEntries: "projects.listEntries",
   projectsListIgnoredFiles: "projects.listIgnoredFiles",
   projectsReadFile: "projects.readFile",
@@ -2746,7 +2782,114 @@ export class RpcScopeAuthorization extends RpcMiddleware.Service<RpcScopeAuthori
   { error: EnvironmentAuthorizationError },
 ) {}
 
+const WsproofInspectRpc = Rpc.make(WS_METHODS.proofInspect, {
+  payload: Schema.Struct({ threadId: ThreadId }),
+  success: Schema.Struct({ plan: Schema.NullOr(VerifyPlan), bundle: Schema.NullOr(VerifyBundle) }),
+  error: Schema.Union([WorkbenchError, EnvironmentAuthorizationError]),
+});
+const WsproofRunRpc = Rpc.make(WS_METHODS.proofRun, {
+  payload: Schema.Struct({ threadId: ThreadId }),
+  success: VerifyBundle,
+  error: Schema.Union([WorkbenchError, EnvironmentAuthorizationError]),
+});
+const WsagentBlameFileRpc = Rpc.make(WS_METHODS.agentBlameFile, {
+  payload: BlameFileRequest,
+  success: FileProvenance,
+  error: Schema.Union([WorkbenchError, EnvironmentAuthorizationError]),
+});
+const WsagentBlameTimelineRpc = Rpc.make(WS_METHODS.agentBlameTimeline, {
+  payload: GetTimelineRequest,
+  success: CheckpointTimeline,
+  error: Schema.Union([WorkbenchError, EnvironmentAuthorizationError]),
+});
+const WsagentBlameRestoreRpc = Rpc.make(WS_METHODS.agentBlameRestore, {
+  payload: RestoreCheckpointRequest,
+  success: RestoreCheckpointResponse,
+  error: Schema.Union([WorkbenchError, EnvironmentAuthorizationError]),
+});
+const WsmultiRepoDiscoverRpc = Rpc.make(WS_METHODS.multiRepoDiscover, {
+  payload: Schema.Struct({ projectId: ProjectId }),
+  success: MultiRepoWorkspace,
+  error: Schema.Union([WorkbenchError, EnvironmentAuthorizationError]),
+});
+const WsmultiRepoSaveRpc = Rpc.make(WS_METHODS.multiRepoSave, {
+  payload: Schema.Struct({ projectId: ProjectId, members: Schema.Array(WorkspaceMember) }),
+  success: MultiRepoWorkspace,
+  error: Schema.Union([WorkbenchError, EnvironmentAuthorizationError]),
+});
+const WsmultiRepoDiffRpc = Rpc.make(WS_METHODS.multiRepoDiff, {
+  payload: Schema.Struct({ projectId: ProjectId, threadId: Schema.optional(ThreadId) }),
+  success: MultiRepoDiff,
+  error: Schema.Union([WorkbenchError, EnvironmentAuthorizationError]),
+});
+const WsmultiRepoWorktreesRpc = Rpc.make(WS_METHODS.multiRepoWorktrees, {
+  payload: Schema.Struct({ projectId: ProjectId, branchName: TrimmedNonEmptyString }),
+  success: CreateWorktreesResult,
+  error: Schema.Union([WorkbenchError, EnvironmentAuthorizationError]),
+});
+const WscloudSessionsListRpc = Rpc.make(WS_METHODS.cloudSessionsList, {
+  payload: Schema.Struct({}),
+  success: Schema.Array(CloudSession),
+  error: Schema.Union([WorkbenchError, EnvironmentAuthorizationError]),
+});
+const WscloudSessionsStartRpc = Rpc.make(WS_METHODS.cloudSessionsStart, {
+  payload: Schema.Struct({
+    projectId: ProjectId,
+    provider: CloudSessionProvider,
+    task: TrimmedNonEmptyString,
+    model: Schema.optional(TrimmedNonEmptyString),
+  }),
+  success: CloudSession,
+  error: Schema.Union([WorkbenchError, EnvironmentAuthorizationError]),
+});
+const WscloudSessionsSteerRpc = Rpc.make(WS_METHODS.cloudSessionsSteer, {
+  payload: Schema.Struct({ id: CloudSessionId, message: TrimmedNonEmptyString }),
+  success: Schema.Void,
+  error: Schema.Union([WorkbenchError, EnvironmentAuthorizationError]),
+});
+const WscloudSessionsForgetRpc = Rpc.make(WS_METHODS.cloudSessionsForget, {
+  payload: Schema.Struct({ id: CloudSessionId }),
+  success: Schema.Void,
+  error: Schema.Union([WorkbenchError, EnvironmentAuthorizationError]),
+});
+const WscallSnapshotRpc = Rpc.make(WS_METHODS.callSnapshot, {
+  payload: Schema.Struct({ threadId: ThreadId }),
+  success: CallSnapshot,
+  error: Schema.Union([WorkbenchError, EnvironmentAuthorizationError]),
+});
+const WscallSendRpc = Rpc.make(WS_METHODS.callSend, {
+  payload: Schema.Struct({ threadId: ThreadId, text: TrimmedNonEmptyString }),
+  success: Schema.Void,
+  error: Schema.Union([WorkbenchError, EnvironmentAuthorizationError]),
+});
+const WscallRespondRpc = Rpc.make(WS_METHODS.callRespond, {
+  payload: Schema.Struct({
+    threadId: ThreadId,
+    requestId: RuntimeRequestId,
+    decision: ProviderApprovalDecision,
+    feedback: Schema.optional(Schema.String),
+  }),
+  success: Schema.Void,
+  error: Schema.Union([WorkbenchError, EnvironmentAuthorizationError]),
+});
 export const WsRpcGroup = RpcGroup.make(
+  WsproofInspectRpc,
+  WsproofRunRpc,
+  WsagentBlameFileRpc,
+  WsagentBlameTimelineRpc,
+  WsagentBlameRestoreRpc,
+  WsmultiRepoDiscoverRpc,
+  WsmultiRepoSaveRpc,
+  WsmultiRepoDiffRpc,
+  WsmultiRepoWorktreesRpc,
+  WscloudSessionsListRpc,
+  WscloudSessionsStartRpc,
+  WscloudSessionsSteerRpc,
+  WscloudSessionsForgetRpc,
+  WscallSnapshotRpc,
+  WscallSendRpc,
+  WscallRespondRpc,
+
   WsIssuesListRpc,
   WsIssuesSummariesRpc,
   WsIssuesDetailRpc,

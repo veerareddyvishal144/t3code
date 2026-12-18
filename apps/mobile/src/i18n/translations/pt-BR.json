@@ -8071,7 +8071,13 @@
   "82aeb2358dc16045": ["Aguardando ", ["groups"]],
   "1bd9dfcadea4c554": ["Executando ", ["groups"]],
   "5caab9cd43475707": ["Aguardando você · ", ["kind"]],
-  "ece450a743ee54dc": ["Aguardando você · ", { "i": 1, "v": "v" }],
+  "ece450a743ee54dc": [
+    "Aguardando você · ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "3e1325a7c4923f84": "Precisa de você",
   "94d9357656f20c22": ["Aguardando você · ", ["tasks"]],
   "d0a56145cb89b208": "Aguardando um subagente",
@@ -11117,6 +11123,20 @@
       "t": "s"
     }
   },
+  "16c952133b1fd8d6": "Approved.",
+  "707009a1bca6163e": "Declined.",
+  "6325b7b010499c27": "Could not answer here. Open the thread to respond.",
+  "60746533f8fdd51e": "Close call",
+  "238a76dbbb08fec6": "Call thread",
+  "cc542f625db37f50": "End call",
+  "f7c9967074da11ec": "The agent is asking a question.",
+  "1d61edd1d78e9b7d": "The agent is waiting for your approval.",
+  "dfc290987f85b0bf": "Tap again to confirm approve",
+  "2a6ad5bf9ba979ad": "Loading conversation...",
+  "4b1853594c61a30b": "Speak last reply",
+  "d7d74ac6a9f96f6a": "Stop",
+  "fb2cf4c1151b7daa": "Follow-up for the agent...",
+  "2e820003f54fcf0a": "Could not send. Answer any pending request first.",
   "bb42e5259b4a0da4": "Ajuda a equipe do T3 Code a corrigir problemas de conexão. Os traces incluem tempos, tipos de erro, um ID desta sessão do app e a versão do app, nunca suas conversas, prompts ou código. Você pode mudar isso em Configurações > Sobre o T3 Code > Diagnóstico.",
   "303f9e0e53a6ce33": ["Ações de ", ["environment"]],
   "380ac33a4ff9f22e": "Carregando ambientes",
@@ -12747,6 +12767,7 @@
   "b502327429c3d723": "Feedback da aprovação",
   "95954cda3130bded": "Envie o feedback da aprovação sem anexos nem contexto adicional.",
   "3dc87739c7bec663": "Não foi possível editar a mensagem",
+  "1c963d348cc399c6": "Call",
   "2d70e3b344c65591": "Não foi possível exibir a conversa",
   "3931dd33281646aa": "Iniciando a tarefa…",
   "1e4799a24780496c": "Copiar link do prompt",
@@ -13618,7 +13639,14 @@
   "9f93cd2411723c4a": "Toque e segure uma thread. Escolha “Mais” → “Adicionar ao grupo” ou, se já estiver em um grupo, “Mais” → “Grupo”. Forks e threads iniciadas pelo agente entram automaticamente. Os subagentes ficam separados.",
   "3842b7c563d94e76": "Toque e segure uma thread. Em “Mais” e depois “Organizar”, se aparecer, escolha “Adicionar ao grupo” ou “Mover para o grupo”. Forks e threads iniciadas pelo agente entram automaticamente. Os subagentes ficam separados.",
   "47cd1f3aafc890ef": [
-    ["count", "plural", { "one": [["shown"], " thread"], "other": [["shown"], " threads"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["shown"], " thread"],
+        "other": [["shown"], " threads"]
+      }
+    ]
   ],
   "5ca008b1629ffacb": ["Pull requests: ", ["count"]],
   "3e9a8eef15d24479": "Mostra as threads do grupo.",

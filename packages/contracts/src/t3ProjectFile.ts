@@ -3,6 +3,7 @@ import * as SchemaTransformation from "effect/SchemaTransformation";
 
 import { ThreadEnvMode, WorktreeSubmodules } from "./environment.ts";
 import { ProjectScriptIcon } from "./project.ts";
+import { VerifyStep } from "./proofOfWork.ts";
 import type { ProjectScopedServerSettingKey, ServerSettings } from "./settings.ts";
 
 export const T3_PROJECT_FILE_NAME = "t3.json";
@@ -12,6 +13,7 @@ export const T3_PROJECT_FILE_SCHEMA_URL = "https://t3.codes/schema/t3.json";
 const T3_PROJECT_FILE_PATH_MAX_LENGTH = 512;
 const T3_PROJECT_FILE_COMMAND_MAX_LENGTH = 4096;
 const T3_PROJECT_FILE_MAX_SCRIPTS = 50;
+const T3_PROJECT_FILE_MAX_VERIFY_STEPS = 20;
 
 // Encoded-side annotations survive into JSON Schema; decoding still trims and rejects empty strings.
 const trimmedNonEmpty = (annotations: { readonly description: string }, maxLength?: number) => {
@@ -147,6 +149,25 @@ export const T3ProjectFile = Schema.Struct({
         description: "Project scripts shared with everyone who opens this repository in T3 Code.",
       })
       .check(Schema.isMaxLength(T3_PROJECT_FILE_MAX_SCRIPTS)),
+  ),
+  verify: Schema.optionalKey(
+    Schema.Struct({
+      steps: Schema.Array(VerifyStep)
+        .annotate({
+          description:
+            "Verification steps T3 Code runs after an agent turn to independently confirm the work. Each step is a shell command with an optional browser screenshot.",
+        })
+        .check(Schema.isMaxLength(T3_PROJECT_FILE_MAX_VERIFY_STEPS)),
+      maxFixAttempts: Schema.optionalKey(
+        Schema.Number.check(Schema.isGreaterThanOrEqualTo(0)).annotate({
+          description:
+            "Maximum number of times failed verification results are fed back to the agent for a retry. Defaults to 0 (no fix loop).",
+        }),
+      ),
+    }).annotate({
+      description:
+        "Proof of Work configuration. When present, T3 Code independently verifies the agent's work after each turn by running these steps and capturing evidence.",
+    }),
   ),
 }).annotate({
   title: "T3 project file",

@@ -1478,6 +1478,99 @@ export function createServerEnvironmentAtoms<R, E>(
       tag: WS_METHODS.serverPrepareTriage,
       concurrency: { mode: "singleFlight", key: ({ environmentId }) => environmentId },
     }),
+    proofInspect: createEnvironmentRpcQueryAtomFamily(runtime, {
+      label: "environment-data:server:proof-inspect",
+      tag: WS_METHODS.proofInspect,
+    }),
+    proofRun: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:server:proof-run",
+      tag: WS_METHODS.proofRun,
+      concurrency: {
+        mode: "singleFlight",
+        key: ({ environmentId, input }) => `${environmentId}:${input.threadId}`,
+      },
+    }),
+    agentBlameFile: createEnvironmentRpcQueryAtomFamily(runtime, {
+      label: "environment-data:server:agent-blame-file",
+      tag: WS_METHODS.agentBlameFile,
+    }),
+    agentBlameTimeline: createEnvironmentRpcQueryAtomFamily(runtime, {
+      label: "environment-data:server:agent-blame-timeline",
+      tag: WS_METHODS.agentBlameTimeline,
+    }),
+    agentBlameRestore: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:server:agent-blame-restore",
+      tag: WS_METHODS.agentBlameRestore,
+      concurrency: {
+        mode: "singleFlight",
+        key: ({ environmentId, input }) => `${environmentId}:${input.threadId}`,
+      },
+    }),
+    multiRepoDiscover: createEnvironmentRpcQueryAtomFamily(runtime, {
+      label: "environment-data:server:multi-repo-discover",
+      tag: WS_METHODS.multiRepoDiscover,
+    }),
+    multiRepoSave: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:server:multi-repo-save",
+      tag: WS_METHODS.multiRepoSave,
+      concurrency: { mode: "singleFlight", key: ({ environmentId }) => environmentId },
+    }),
+    multiRepoDiff: createEnvironmentRpcQueryAtomFamily(runtime, {
+      label: "environment-data:server:multi-repo-diff",
+      tag: WS_METHODS.multiRepoDiff,
+    }),
+    multiRepoWorktrees: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:server:multi-repo-worktrees",
+      tag: WS_METHODS.multiRepoWorktrees,
+      concurrency: { mode: "singleFlight", key: ({ environmentId }) => environmentId },
+    }),
+    cloudSessionsList: createEnvironmentRpcQueryAtomFamily(runtime, {
+      label: "environment-data:server:cloud-sessions-list",
+      tag: WS_METHODS.cloudSessionsList,
+    }),
+    cloudSessionsStart: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:server:cloud-sessions-start",
+      tag: WS_METHODS.cloudSessionsStart,
+      concurrency: { mode: "singleFlight", key: ({ environmentId }) => environmentId },
+    }),
+    cloudSessionsSteer: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:server:cloud-sessions-steer",
+      tag: WS_METHODS.cloudSessionsSteer,
+      concurrency: {
+        mode: "singleFlight",
+        key: ({ environmentId, input }) => `${environmentId}:${input.id}`,
+      },
+    }),
+    cloudSessionsForget: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:server:cloud-sessions-forget",
+      tag: WS_METHODS.cloudSessionsForget,
+      concurrency: {
+        mode: "singleFlight",
+        key: ({ environmentId, input }) => `${environmentId}:${input.id}`,
+      },
+    }),
+    callSnapshot: createEnvironmentRpcQueryAtomFamily(runtime, {
+      label: "environment-data:server:call-snapshot",
+      tag: WS_METHODS.callSnapshot,
+      refreshIntervalMs: 5_000,
+      idleTtlMs: 0,
+    }),
+    callSend: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:server:call-send",
+      tag: WS_METHODS.callSend,
+      concurrency: {
+        mode: "singleFlight",
+        key: ({ environmentId, input }) => `${environmentId}:${input.threadId}`,
+      },
+    }),
+    callRespond: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:server:call-respond",
+      tag: WS_METHODS.callRespond,
+      concurrency: {
+        mode: "singleFlight",
+        key: ({ environmentId, input }) => `${environmentId}:${input.threadId}`,
+      },
+    }),
     databaseStorage,
     databaseCompactionRecommendations,
     reclaimDatabaseSpace: createEnvironmentRpcCommand(runtime, {

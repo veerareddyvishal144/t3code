@@ -83,3 +83,8 @@ export * from "./settingsSecretValue.ts";
 export * from "./clientRpcPermissions.ts";
 
 export * from "./readAloud.ts";
+export * from "./proofOfWork.ts";
+export * from "./agentBlame.ts";
+export * from "./cloudSessions.ts";
+export * from "./multiRepo.ts";
+export * from "./workbench.ts";

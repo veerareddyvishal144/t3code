@@ -8416,7 +8416,11 @@
           [
             "term",
             "select",
-            { "cr": "solicitação de alteração", "mr": "merge request", "other": "pull request" }
+            {
+              "cr": "solicitação de alteração",
+              "mr": "merge request",
+              "other": "pull request"
+            }
           ]
         ],
         "other": [
@@ -8425,7 +8429,11 @@
           [
             "term",
             "select",
-            { "cr": "solicitações de alteração", "mr": "merge requests", "other": "pull requests" }
+            {
+              "cr": "solicitações de alteração",
+              "mr": "merge requests",
+              "other": "pull requests"
+            }
           ]
         ]
       }
@@ -9251,6 +9259,16 @@
   "516ba3b741c07f77": "Entrada de inicialização do terminal inválida",
   "49413c094f376c9d": "Este ambiente não conseguiu informar o uso.",
   "78a3c5c5e2ef4710": "Esta conexão não pode alterar threads nem projetos.",
+  "f9d4924a37e1a641": "local / unknown",
+  "414c36f86ea6043b": "turn",
+  "42aaad37b7389607": "checkpoints",
+  "a5c510be6394cee8": "All threads",
+  "3a6cc2ccead5e6d8": "All models",
+  "3c0d6039722c5d30": "files changed",
+  "0a20da60f4434176": "more",
+  "ee7bf3243ae41e55": "Time Machine",
+  "e2fb20ffcf133b45": "Changed files",
+  "011dfccc697aef98": "Restore to new branch",
   "6299380f954608f7": "Não foi possível acessar este ambiente. Tente novamente.",
   "697606d455431465": "Este link de login está incompleto",
   "f3232d0fa98c4014": "Feche esta página e inicie o login novamente pelo seu agente.",
@@ -9405,6 +9423,11 @@
   "984c25ffcae69300": "Adicionar backend",
   "08570ee0982df89d": "Pareando...",
   "3bbae7c96b6cbfc3": "Abrir app",
+  "9598dc497c8111b2": "Confirm approval",
+  "10d6c40aae1524d3": "Say \"confirm approve\" or tap to confirm",
+  "07936ec89e72ef20": "Confirm approve",
+  "4128ce6974f3e04a": "Destructive action: requires voice or tap confirmation",
+  "65ae1d201eebbc6c": "End",
   "4ece402ab42212cd": [["seconds"], "s"],
   "8e4c1631604e90ae": [["minutes"], "min ", ["seconds"], "s"],
   "bd43ef78050fc7b2": [["hours"], "h ", ["minutes"], "min"],
@@ -13087,6 +13110,41 @@
   "c437138069a08cb9": "Esta imagem é grande demais ou não tem dimensões utilizáveis. Tente salvá-la.",
   "4f4ef19ac038646d": "Não é possível copiar imagens neste navegador.",
   "d884ad0270324bcf": "Não foi possível converter a imagem para PNG.",
+  "766b3afdb44d3010": "PR title",
+  "df03dda48efd29f2": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Create ", ["count"], " PR"],
+        "other": ["Create ", ["count"], " PRs"]
+      }
+    ]
+  ],
+  "b67403f73cb267e7": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Create PRs for all ", ["count"], " repo"],
+        "other": ["Create PRs for all ", ["count"], " repos"]
+      }
+    ]
+  ],
+  "81dd87c4e1f7879b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Create PRs for ", ["count"], " repo"],
+        "other": ["Create PRs for ", ["count"], " repos"]
+      }
+    ]
+  ],
+  "9b96a1efa08d3f1e": " across ",
+  "3ea3a3ce096b0619": "file",
+  "a9922b7b3965ed76": "files",
+  "57bff33017d55079": "No changes",
   "4c55f95d7bf70897": "Não foi possível ler as configurações",
   "a88b5d1676f9a308": "Ainda conectando",
   "a57764994115b134": "Não foi possível carregar suas configurações salvas.",
@@ -13622,6 +13680,17 @@
   "41fe38af8bdc565f": "Prompt do link pronto",
   "714402c8d99aa6d8": "Esta thread já tem um rascunho. Substituí-lo pelo prompt do link?",
   "dde8a7d665e59257": "Substituir rascunho",
+  "b87f0c17e2ca0804": "exit",
+  "8c4b656f4b276ee9": "truncated",
+  "6da8ea1682b8771c": "Verification screenshot",
+  "15dc5723d3d44d2f": "Verification screenshot (full)",
+  "098b9e2f07fce0ea": "Verified",
+  "7a3ecdbd47bd6023": "Stale",
+  "13cb9c76665436d6": "Proof of Work",
+  "af8e6ba5148658cb": "steps",
+  "cd3f4d7676ef9c35": "attempt",
+  "973f5c93ea460b1f": "Why?",
+  "ee8073116e1f7043": "Re-verify",
   "a5f8407d3022c4c2": "Código",
   "25aabb11cf5057a7": "Testes",
   "5adf6b20efd9050f": "Mocks",
@@ -13635,7 +13704,17 @@
   "ec4bf0bce12d6b9c": "Vinculando...",
   "3e42814d5a07cf27": "Vincular",
   "2fa87a620c5db1e0": "Vincular pull request",
-  "d623762e04508b76": [{ "i": 1, "v": "v" }, " quer mesclar em ", { "i": 2, "v": "v" }],
+  "d623762e04508b76": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " quer mesclar em ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
   "0c29d9cc83d6b7a4": "Não foi possível salvar o acesso dos mantenedores",
   "0132728080519974": [
     "Falha ao copiar o link ",
@@ -15287,7 +15366,14 @@
   "90084d8fffa782d8": "Vinculado por você",
   "d7ed527e069220cf": "Criado a partir desta thread",
   "8f6d43742110dd63": "Vinculado pelo agente",
-  "a3d03da7c8b9912e": ["vinculado", " ", { "i": 1, "v": "v" }],
+  "a3d03da7c8b9912e": [
+    "vinculado",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "3b86a20ad2f01d95": "Encontrado na pilha",
   "edd5611a96a67013": "Dispensado",
   "3d6039f3e56f6448": "Aguardando o estado do host",
@@ -15320,10 +15406,24 @@
   "5f029a6440de2840": "Itens vinculados indisponíveis",
   "f4c3f09d10b451b3": "O ambiente da thread não está disponível.",
   "d2645d42c8609ac7": [
-    ["count", "plural", { "one": [["count"], " vinculado"], "other": [["count"], " vinculados"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " vinculado"],
+        "other": [["count"], " vinculados"]
+      }
+    ]
   ],
   "5b244ccb8a5d771e": [
-    ["count", "plural", { "one": [["count"], " aberto"], "other": [["count"], " abertos"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " aberto"],
+        "other": [["count"], " abertos"]
+      }
+    ]
   ],
   "106c1bf3308a8c33": "Acompanhando: o agente é ativado quando as verificações terminam, alguém comenta ou o branch entra em conflito",
   "15a560968264b0ed": "Abrir",
@@ -16013,7 +16113,16 @@
   "e05df18a60c4310e": "Política compartilhada",
   "1a242d5421628927": "Controla se o trabalho em segundo plano pode rodar depois que um intervalo inscrito dispara.",
   "77fdf9a4e5c0285d": "Atualiza o status dos branches remotos em segundo plano.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "segundo", "other": "segundos" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "segundo",
+        "other": "segundos"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Intervalo de saúde dos provedores",
   "bae66b38e31db722": "Atualiza a disponibilidade, as versões e o estado de autenticação dos provedores. As atualizações do catálogo de modelos seguem as verificações de atualização dos provedores.",
   "4105164e21ea3baf": "Monitor de energia do host",
@@ -18753,6 +18862,7 @@
   "b0526919863fa87e": "Não foi possível atualizar a tarefa agendada",
   "93efe2d31392f93f": "Pausada",
   "1c4e8f979f5fe1f0": "Aguardando",
+  "1f743ee23a0ec5ed": "Speaking",
   "9eef6c4b1c023fee": ["Ativar ", ["title"]],
   "8e922e5211799412": ["Ações de ", ["title"]],
   "8b56e0605e19e3dc": "Execução agendada",
@@ -20279,6 +20389,16 @@
   "d292627e33bc2cc2": "Personalizado",
   "a899361f5deb3476": "Quaisquer arquivos locais",
   "8c92f29a2b29adb5": "Alterações sem commit",
+  "10f761b6bf75c2c5": "Clean",
+  "ebd9d7962d829e8e": "Create PRs for all repos",
+  "f24cc47e19693e1f": "→ main",
+  "722f99f7cc4ea491": "PRs will be cross-linked in their descriptions.",
+  "308ec2f0442553b6": "repo",
+  "c8768bae0faf479e": "repos",
+  "044d5b01b8ef20be": " in ",
+  "48c9b198610a4a0d": "By repo",
+  "75fe26f0ae06559e": "All files",
+  "2ea93edda2d27869": "No changes across any repository",
   "deb572d6e83f3818": "Arquivos rastreados editados",
   "d359c0e820b71a1f": "Endpoint de traces",
   "e3c9ceb7fbf1f7e7": "Endpoint de métricas",
@@ -20934,6 +21054,16 @@
   "f08f50f15e5fb4d4": "Gerenciar chave",
   "a00f790f49e96b07": "Não baixado",
   "5d91deb6e6c5cb88": "Pronto",
+  "ee512490ea9d117c": "Call active",
+  "320c9ed845b0540f": "Call ended",
+  "a7d273d35f597d14": "Starting call with agent...",
+  "78ba14a19ad1d555": "Listening... speak to your agent",
+  "8ab163aa7a06143b": "Waiting for agent response...",
+  "fa081cfca6657e83": "Unmute",
+  "fdacfa462e6fa207": "Mute",
+  "cc542f625db37f50": "End call",
+  "c486f2b6297e2dcd": "Speaker off",
+  "c71c31f0517141b7": "Speaker on",
   "d659486fcc3a2f0b": [
     "Seu primeiro ditado usa ",
     ["label"],
@@ -22371,6 +22501,40 @@
   "31d67745f32ff01e": "7 dias",
   "034099202926ab1d": "30 dias",
   "c641e18bae73f231": "90 dias",
+  "a4c2ecbfb4dbed27": "No verify plan in this workspace. Add a verify.steps array to t3.json to enable Proof of Work.",
+  "a502e42b7b0d975e": "steps configured",
+  "8455fc924871e173": "Verifying",
+  "92837bd183cacd07": "Verify now",
+  "4113e43b2c44707a": "Loading attribution",
+  "269d72b910ec85d4": "lines",
+  "bbc47b0b2774c73c": "Blame",
+  "6a44317bd5c6d061": "Loading checkpoints",
+  "389515ec2b5fc4bf": "Restored to",
+  "c7b7abd801dd5517": "on branch",
+  "d1d606feea1fc1c5": "Restart call",
+  "7e6a6b5cbedd4117": "Loading conversation",
+  "ffe8bdc577511651": "The agent is asking a question. Open the thread to read it in full.",
+  "1d61edd1d78e9b7d": "The agent is waiting for your approval.",
+  "aba80242af1b47e0": "Could not approve. Answer in the thread instead.",
+  "44479e798eeaa6be": "Could not decline. Answer in the thread instead.",
+  "a6c2f0a41fd320cc": "Could not send. Answer any pending request in the thread first.",
+  "dfb5cc715dd3827c": "Claude cloud sessions. Live status and stop controls live on the provider website.",
+  "4057d26c73fb825b": "Task for a Claude cloud session",
+  "b72e8f72cbb9e9b3": "Start",
+  "7f25861f654a12b7": "Steer with a follow-up",
+  "94d65b9824a2d73c": "No cloud sessions yet",
+  "e99415bce01b1962": "Created",
+  "db819b2ce40427af": "worktrees on",
+  "df4ac53c9e41599d": "the branch",
+  "2f85d2dee79e35f9": "primary",
+  "7eb9787399c52d65": "Loading grouped diff",
+  "2c4d9315a96dc264": "Create coordinated worktrees",
+  "8a6100aad96222a6": "Workbench",
+  "4028ab4bc32730c6": "Agent Blame",
+  "76d188d5c1dc9002": "Time Machine",
+  "020f70d6b21efd47": "Call T3",
+  "c94f1c916248b557": "Cloud Sessions",
+  "b6ec038e08124963": "Multi-Repo",
   "ce090394867122c2": "Sair sem salvar? Suas alterações neste arquivo serão perdidas.",
   "b2b0196ed100a298": "Alterações não salvas",
   "e2c568e32501dd8e": "Salvo e em execução",
@@ -23668,8 +23832,21 @@
   "a0a40e4f3b7652dd": ["Entradas do ", ["label"]],
   "6bfbb7478e35f0f6": "dicionário",
   "08af79b31299d04c": [
-    { "i": 1, "v": "v" },
-    { "t": "span", "i": 2, "c": [" via ", { "i": 3, "v": "v" }] }
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        " via ",
+        {
+          "i": 3,
+          "v": "v"
+        }
+      ]
+    }
   ],
   "1d39176684bf17b3": "Não foi possível inserir as instruções da habilidade. Escolha um arquivo de habilidade local completo e legível.",
   "215ec8bfe5df602c": "Ainda inserindo as instruções da habilidade nesta mensagem.",

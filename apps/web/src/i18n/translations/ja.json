@@ -8723,6 +8723,16 @@
   "516ba3b741c07f77": "ターミナルの起動入力が無効です",
   "49413c094f376c9d": "この環境は使用量を報告できませんでした。",
   "78a3c5c5e2ef4710": "この接続ではスレッドやプロジェクトを変更できません。",
+  "f9d4924a37e1a641": "local / unknown",
+  "414c36f86ea6043b": "turn",
+  "42aaad37b7389607": "checkpoints",
+  "a5c510be6394cee8": "All threads",
+  "3a6cc2ccead5e6d8": "All models",
+  "3c0d6039722c5d30": "files changed",
+  "0a20da60f4434176": "more",
+  "ee7bf3243ae41e55": "Time Machine",
+  "e2fb20ffcf133b45": "Changed files",
+  "011dfccc697aef98": "Restore to new branch",
   "6299380f954608f7": "この環境に接続できませんでした。もう一度お試しください。",
   "697606d455431465": "このサインインリンクは不完全です",
   "f3232d0fa98c4014": "このページを閉じて、エージェントからもう一度サインインを開始してください。",
@@ -8877,6 +8887,11 @@
   "984c25ffcae69300": "バックエンドを追加",
   "08570ee0982df89d": "ペアリングしています...",
   "3bbae7c96b6cbfc3": "アプリを開く",
+  "9598dc497c8111b2": "Confirm approval",
+  "10d6c40aae1524d3": "Say \"confirm approve\" or tap to confirm",
+  "07936ec89e72ef20": "Confirm approve",
+  "4128ce6974f3e04a": "Destructive action: requires voice or tap confirmation",
+  "65ae1d201eebbc6c": "End",
   "4ece402ab42212cd": [["seconds"], "秒"],
   "8e4c1631604e90ae": [["minutes"], "分", ["seconds"], "秒"],
   "bd43ef78050fc7b2": [["hours"], "時間", ["minutes"], "分"],
@@ -12492,6 +12507,41 @@
   "c437138069a08cb9": "この画像は大きすぎるか、有効なサイズがありません。代わりに保存してみてください。",
   "4f4ef19ac038646d": "このブラウザーでは画像をコピーできません。",
   "d884ad0270324bcf": "画像を PNG に変換できませんでした。",
+  "766b3afdb44d3010": "PR title",
+  "df03dda48efd29f2": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Create ", ["count"], " PR"],
+        "other": ["Create ", ["count"], " PRs"]
+      }
+    ]
+  ],
+  "b67403f73cb267e7": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Create PRs for all ", ["count"], " repo"],
+        "other": ["Create PRs for all ", ["count"], " repos"]
+      }
+    ]
+  ],
+  "81dd87c4e1f7879b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Create PRs for ", ["count"], " repo"],
+        "other": ["Create PRs for ", ["count"], " repos"]
+      }
+    ]
+  ],
+  "9b96a1efa08d3f1e": " across ",
+  "3ea3a3ce096b0619": "file",
+  "a9922b7b3965ed76": "files",
+  "57bff33017d55079": "No changes",
   "4c55f95d7bf70897": "設定を読み取れませんでした",
   "a88b5d1676f9a308": "接続中です",
   "a57764994115b134": "保存された設定を読み込めませんでした。",
@@ -13015,6 +13065,17 @@
   "41fe38af8bdc565f": "リンクされたプロンプトの準備ができました",
   "714402c8d99aa6d8": "このスレッドにはすでに下書きがあります。リンクされたプロンプトで置き換えますか？",
   "dde8a7d665e59257": "下書きを置き換え",
+  "b87f0c17e2ca0804": "exit",
+  "8c4b656f4b276ee9": "truncated",
+  "6da8ea1682b8771c": "Verification screenshot",
+  "15dc5723d3d44d2f": "Verification screenshot (full)",
+  "098b9e2f07fce0ea": "Verified",
+  "7a3ecdbd47bd6023": "Stale",
+  "13cb9c76665436d6": "Proof of Work",
+  "af8e6ba5148658cb": "steps",
+  "cd3f4d7676ef9c35": "attempt",
+  "973f5c93ea460b1f": "Why?",
+  "ee8073116e1f7043": "Re-verify",
   "a5f8407d3022c4c2": "コード",
   "25aabb11cf5057a7": "テスト",
   "5adf6b20efd9050f": "モック",
@@ -13029,9 +13090,15 @@
   "3e42814d5a07cf27": "リンク",
   "2fa87a620c5db1e0": "プルリクエストをリンク",
   "d623762e04508b76": [
-    { "i": 1, "v": "v" },
+    {
+      "i": 1,
+      "v": "v"
+    },
     " が ",
-    { "i": 2, "v": "v" },
+    {
+      "i": 2,
+      "v": "v"
+    },
     " へのマージを希望しています"
   ],
   "0c29d9cc83d6b7a4": "メンテナーのアクセス設定を保存できませんでした",
@@ -14485,7 +14552,14 @@
   "90084d8fffa782d8": "あなたがリンク",
   "d7ed527e069220cf": "このスレッドから作成",
   "8f6d43742110dd63": "エージェントがリンク",
-  "a3d03da7c8b9912e": [{ "i": 1, "v": "v" }, " ", "にリンク"],
+  "a3d03da7c8b9912e": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ",
+    "にリンク"
+  ],
   "3b86a20ad2f01d95": "スタックで検出",
   "edd5611a96a67013": "除外済み",
   "3d6039f3e56f6448": "ホストの状態を待っています",
@@ -14517,8 +14591,24 @@
   "4b45e056cfaefaf6": "スレッドから除外",
   "5f029a6440de2840": "リンクされた項目を利用できません",
   "f4c3f09d10b451b3": "スレッドの環境を利用できません。",
-  "d2645d42c8609ac7": [["count", "plural", { "other": [["count"], " 件リンク済み"] }]],
-  "5b244ccb8a5d771e": [["count", "plural", { "other": [["count"], " 件オープン"] }]],
+  "d2645d42c8609ac7": [
+    [
+      "count",
+      "plural",
+      {
+        "other": [["count"], " 件リンク済み"]
+      }
+    ]
+  ],
+  "5b244ccb8a5d771e": [
+    [
+      "count",
+      "plural",
+      {
+        "other": [["count"], " 件オープン"]
+      }
+    ]
+  ],
   "106c1bf3308a8c33": "監視中: チェックの完了、コメントの追加、ブランチの競合が発生するとエージェントが起動します",
   "15a560968264b0ed": "開く",
   "a4e0e1e0bad3dcd8": "リンクされたプルリクエストはありません",
@@ -15169,7 +15259,15 @@
   "e05df18a60c4310e": "共有ポリシー",
   "1a242d5421628927": "購読した間隔が経過した後に、バックグラウンド作業を実行してよいかを制御します。",
   "77fdf9a4e5c0285d": "リモートブランチの状態をバックグラウンドで更新します。",
-  "f611fca39aa67e8f": [["count", "plural", { "other": "秒" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "other": "秒"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "プロバイダーの状態確認の間隔",
   "bae66b38e31db722": "プロバイダーの利用可否、バージョン、認証状態を更新します。モデルカタログの更新はプロバイダーの更新確認に従います。",
   "4105164e21ea3baf": "ホストの電源モニター",
@@ -17849,6 +17947,7 @@
   "b0526919863fa87e": "スケジュールタスクを更新できませんでした",
   "93efe2d31392f93f": "一時停止中",
   "1c4e8f979f5fe1f0": "待機中",
+  "1f743ee23a0ec5ed": "Speaking",
   "9eef6c4b1c023fee": [["title"], " を有効にする"],
   "8e922e5211799412": [["title"], " の操作"],
   "8b56e0605e19e3dc": "スケジュール実行",
@@ -19348,6 +19447,16 @@
   "d292627e33bc2cc2": "カスタム",
   "a899361f5deb3476": "ローカルファイルがある場合",
   "8c92f29a2b29adb5": "コミットされていない変更",
+  "10f761b6bf75c2c5": "Clean",
+  "ebd9d7962d829e8e": "Create PRs for all repos",
+  "f24cc47e19693e1f": "→ main",
+  "722f99f7cc4ea491": "PRs will be cross-linked in their descriptions.",
+  "308ec2f0442553b6": "repo",
+  "c8768bae0faf479e": "repos",
+  "044d5b01b8ef20be": " in ",
+  "48c9b198610a4a0d": "By repo",
+  "75fe26f0ae06559e": "All files",
+  "2ea93edda2d27869": "No changes across any repository",
   "deb572d6e83f3818": "編集された追跡対象ファイル",
   "d359c0e820b71a1f": "トレースのエンドポイント",
   "e3c9ceb7fbf1f7e7": "メトリクスのエンドポイント",
@@ -20011,6 +20120,16 @@
   "f08f50f15e5fb4d4": "キーを管理",
   "a00f790f49e96b07": "未ダウンロード",
   "5d91deb6e6c5cb88": "準備完了",
+  "ee512490ea9d117c": "Call active",
+  "320c9ed845b0540f": "Call ended",
+  "a7d273d35f597d14": "Starting call with agent...",
+  "78ba14a19ad1d555": "Listening... speak to your agent",
+  "8ab163aa7a06143b": "Waiting for agent response...",
+  "fa081cfca6657e83": "Unmute",
+  "fdacfa462e6fa207": "Mute",
+  "cc542f625db37f50": "End call",
+  "c486f2b6297e2dcd": "Speaker off",
+  "c71c31f0517141b7": "Speaker on",
   "d659486fcc3a2f0b": [
     "最初の音声入力では ",
     ["label"],
@@ -21378,6 +21497,40 @@
   "31d67745f32ff01e": "7 日間",
   "034099202926ab1d": "30 日間",
   "c641e18bae73f231": "90 日間",
+  "a4c2ecbfb4dbed27": "No verify plan in this workspace. Add a verify.steps array to t3.json to enable Proof of Work.",
+  "a502e42b7b0d975e": "steps configured",
+  "8455fc924871e173": "Verifying",
+  "92837bd183cacd07": "Verify now",
+  "4113e43b2c44707a": "Loading attribution",
+  "269d72b910ec85d4": "lines",
+  "bbc47b0b2774c73c": "Blame",
+  "6a44317bd5c6d061": "Loading checkpoints",
+  "389515ec2b5fc4bf": "Restored to",
+  "c7b7abd801dd5517": "on branch",
+  "d1d606feea1fc1c5": "Restart call",
+  "7e6a6b5cbedd4117": "Loading conversation",
+  "ffe8bdc577511651": "The agent is asking a question. Open the thread to read it in full.",
+  "1d61edd1d78e9b7d": "The agent is waiting for your approval.",
+  "aba80242af1b47e0": "Could not approve. Answer in the thread instead.",
+  "44479e798eeaa6be": "Could not decline. Answer in the thread instead.",
+  "a6c2f0a41fd320cc": "Could not send. Answer any pending request in the thread first.",
+  "dfb5cc715dd3827c": "Claude cloud sessions. Live status and stop controls live on the provider website.",
+  "4057d26c73fb825b": "Task for a Claude cloud session",
+  "b72e8f72cbb9e9b3": "Start",
+  "7f25861f654a12b7": "Steer with a follow-up",
+  "94d65b9824a2d73c": "No cloud sessions yet",
+  "e99415bce01b1962": "Created",
+  "db819b2ce40427af": "worktrees on",
+  "df4ac53c9e41599d": "the branch",
+  "2f85d2dee79e35f9": "primary",
+  "7eb9787399c52d65": "Loading grouped diff",
+  "2c4d9315a96dc264": "Create coordinated worktrees",
+  "8a6100aad96222a6": "Workbench",
+  "4028ab4bc32730c6": "Agent Blame",
+  "76d188d5c1dc9002": "Time Machine",
+  "020f70d6b21efd47": "Call T3",
+  "c94f1c916248b557": "Cloud Sessions",
+  "b6ec038e08124963": "Multi-Repo",
   "ce090394867122c2": "保存せずに移動しますか？このファイルへの変更は失われます。",
   "b2b0196ed100a298": "未保存の変更",
   "e2c568e32501dd8e": "保存済み、実行中",
@@ -22488,10 +22641,22 @@
   "99787fcc8906b220": "絵文字",
   "9f218771174cc38d": "モノグラム",
   "d181b3bad4079daa": [
-    ["count", "plural", { "other": [["count"], " 件の T3 フィードバックを作成しました"] }]
+    [
+      "count",
+      "plural",
+      {
+        "other": [["count"], " 件の T3 フィードバックを作成しました"]
+      }
+    ]
   ],
   "e7c9da1231bedb7a": [
-    ["count", "plural", { "other": [["count"], " 件の T3 フィードバックの作成を試みました"] }]
+    [
+      "count",
+      "plural",
+      {
+        "other": [["count"], " 件の T3 フィードバックの作成を試みました"]
+      }
+    ]
   ],
   "99d5c1ebf7b55fa5": [
     [
@@ -22508,10 +22673,22 @@
     ]
   ],
   "7691b8f075264bbf": [
-    ["count", "plural", { "other": ["T3 ツールを ", ["count"], " 回検索しました"] }]
+    [
+      "count",
+      "plural",
+      {
+        "other": ["T3 ツールを ", ["count"], " 回検索しました"]
+      }
+    ]
   ],
   "8da6d26f2524bdc3": [
-    ["count", "plural", { "other": ["T3 ツールの検索を ", ["count"], " 回試みました"] }]
+    [
+      "count",
+      "plural",
+      {
+        "other": ["T3 ツールの検索を ", ["count"], " 回試みました"]
+      }
+    ]
   ],
   "0bbbf11cb77ddc50": [
     [
@@ -22586,8 +22763,22 @@
   "a0a40e4f3b7652dd": [["label"], "の項目"],
   "6bfbb7478e35f0f6": "辞書",
   "08af79b31299d04c": [
-    { "i": 1, "v": "v" },
-    { "t": "span", "i": 2, "c": [" (", { "i": 3, "v": "v" }, " 経由)"] }
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        " (",
+        {
+          "i": 3,
+          "v": "v"
+        },
+        " 経由)"
+      ]
+    }
   ],
   "1d39176684bf17b3": "スキルの指示を挿入できませんでした。読み取り可能な完全なローカルスキルファイルを選択してください。",
   "215ec8bfe5df602c": "スキルの指示をまだこのメッセージに挿入しています。",

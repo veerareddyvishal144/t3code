@@ -1,6 +1,9 @@
 import { graphemeSegmenter } from "../utils/graphemePrefix.ts";
 
 import {
+  CallSnapshot,
+  CheckpointTimeline,
+  FileProvenance,
   ModelSelection,
   NonNegativeInt,
   OrchestratorMcpFailure,
@@ -12,6 +15,7 @@ import {
   ProjectId,
   RunId,
   RuntimeRequestId,
+  VerifyBundle,
   ThreadId,
   TrimmedNonEmptyString,
   type OrchestratorMcpThreadDetail,
@@ -1162,6 +1166,7 @@ const threadStartCommand = Command.make("start", {
   ),
 );
 
+const decodeRuntimeRequestId = Schema.decodeEffect(RuntimeRequestId);
 const PendingRequestList = Schema.Struct({ requestIds: Schema.Array(RuntimeRequestId) });
 const PendingQuestions = Schema.Struct({
   requestId: RuntimeRequestId,
@@ -1432,6 +1437,181 @@ const threadConfigureCommand = Command.make("configure", {
   ),
 );
 
+const threadVerifyCommand = Command.make("verify", {
+  ...projectLocationFlags,
+  thread: threadArgument,
+  json: jsonFlag,
+}).pipe(
+  Command.withDescription(
+    "Run the workspace's t3.json verify steps on the server and print the Proof of Work evidence.",
+  ),
+  Command.withHandler((flags) =>
+    Effect.gen(function* () {
+      const threadId = yield* decodeThreadId(flags.thread);
+      yield* withThreadTools(
+        flags,
+        Effect.fn("cli.thread.verify")(function* (tools) {
+          const bundle = yield* tools.call("t3_thread_verify", { threadId }, VerifyBundle);
+          if (flags.json) {
+            return yield* printJson(bundle);
+          }
+          yield* Console.log(`${bundle.status} against ${bundle.commitHash.slice(0, 12)}`);
+          for (const step of bundle.steps) {
+            yield* Console.log(
+              `${step.exitCode === 0 ? "ok" : "FAIL"}  ${step.stepName}  exit ${step.exitCode}  ${step.durationMs}ms`,
+            );
+          }
+          if (bundle.status !== "verified") {
+            return yield* new ThreadToolFailedError({
+              tool: "t3 thread verify",
+              detail: `Verification ${bundle.status}.`,
+            });
+          }
+        }),
+      );
+    }).pipe(reportThreadErrors),
+  ),
+);
+
+const fileArgument = Argument.String("file").pipe(
+  Argument.withDescription("Workspace-relative file path."),
+);
+
+const threadBlameCommand = Command.make("blame", {
+  ...projectLocationFlags,
+  thread: threadArgument,
+  file: fileArgument,
+  json: jsonFlag,
+}).pipe(
+  Command.withDescription(
+    "Show which agent turns wrote each surviving line of a file (Agent Blame).",
+  ),
+  Command.withHandler((flags) =>
+    Effect.gen(function* () {
+      const threadId = yield* decodeThreadId(flags.thread);
+      yield* withThreadTools(
+        flags,
+        Effect.fn("cli.thread.blame")(function* (tools) {
+          const provenance = yield* tools.call(
+            "t3_blame_file",
+            { threadId, filePath: flags.file },
+            FileProvenance,
+          );
+          if (flags.json) {
+            return yield* printJson(provenance);
+          }
+          for (const entry of provenance.entries) {
+            yield* Console.log(
+              `${entry.startLine}-${entry.endLine}  ${entry.model}  turn ${entry.runOrdinal}  ${entry.threadTitle}`,
+            );
+          }
+          for (const entry of provenance.unknownEntries) {
+            yield* Console.log(`${entry.startLine}-${entry.endLine}  local/unknown`);
+          }
+        }),
+      );
+    }).pipe(reportThreadErrors),
+  ),
+);
+
+const threadTimelineCommand = Command.make("timeline", {
+  ...projectLocationFlags,
+  thread: threadArgument,
+  json: jsonFlag,
+}).pipe(
+  Command.withDescription("List a thread's checkpoint timeline (Time Machine)."),
+  Command.withHandler((flags) =>
+    Effect.gen(function* () {
+      const threadId = yield* decodeThreadId(flags.thread);
+      yield* withThreadTools(
+        flags,
+        Effect.fn("cli.thread.timeline")(function* (tools) {
+          const timeline = yield* tools.call(
+            "t3_checkpoint_timeline",
+            { threadId, repoPath: "." },
+            CheckpointTimeline,
+          );
+          if (flags.json) {
+            return yield* printJson(timeline);
+          }
+          for (const entry of timeline.entries) {
+            yield* Console.log(
+              `${entry.capturedAt}  ${entry.model}  turn ${entry.runOrdinal ?? "-"}  ${entry.changedFileCount} file(s)  ${entry.checkpointId}`,
+            );
+          }
+        }),
+      );
+    }).pipe(reportThreadErrors),
+  ),
+);
+
+const callSendFlag = Flag.String("send").pipe(
+  Flag.withDescription("Send this follow-up message to the thread before showing the call view."),
+  Flag.optional,
+);
+const callApproveFlag = Flag.String("approve").pipe(
+  Flag.withDescription("Accept the pending request with this id."),
+  Flag.optional,
+);
+const callDenyFlag = Flag.String("deny").pipe(
+  Flag.withDescription("Decline the pending request with this id."),
+  Flag.optional,
+);
+
+const threadCallCommand = Command.make("call", {
+  ...projectLocationFlags,
+  thread: threadArgument,
+  send: callSendFlag,
+  approve: callApproveFlag,
+  deny: callDenyFlag,
+  json: jsonFlag,
+}).pipe(
+  Command.withDescription(
+    "Show a thread's call conversation and pending requests, optionally sending a message or answering a request.",
+  ),
+  Command.withHandler((flags) =>
+    Effect.gen(function* () {
+      const threadId = yield* decodeThreadId(flags.thread);
+      yield* withThreadTools(
+        flags,
+        Effect.fn("cli.thread.call")(function* (tools) {
+          if (Option.isSome(flags.send)) {
+            yield* tools.call(
+              "t3_call_send",
+              { threadId, text: flags.send.value },
+              Schema.Struct({ sent: Schema.Literal(true) }),
+            );
+          }
+          const target = Option.isSome(flags.approve)
+            ? { requestId: flags.approve, decision: "accept" as const }
+            : Option.isSome(flags.deny)
+              ? { requestId: flags.deny, decision: "decline" as const }
+              : null;
+          if (target !== null) {
+            const requestId = yield* decodeRuntimeRequestId(target.requestId.value);
+            yield* tools.call(
+              "t3_call_respond",
+              { threadId, requestId, decision: target.decision },
+              Schema.Struct({ answered: Schema.Literal(true) }),
+            );
+          }
+          const snapshot = yield* tools.call("t3_call_snapshot", { threadId }, CallSnapshot);
+          if (flags.json) {
+            return yield* printJson(snapshot);
+          }
+          yield* Console.log(snapshot.title);
+          for (const pending of snapshot.pending) {
+            yield* Console.log(`pending ${pending.kind} ${pending.id}`);
+          }
+          for (const message of snapshot.messages) {
+            yield* Console.log(`\n[${message.role}]\n${message.text}`);
+          }
+        }),
+      );
+    }).pipe(reportThreadErrors),
+  ),
+);
+
 export const threadCommand = Command.make("thread").pipe(
   Command.withDescription("Start, message, and read threads on the running server."),
   Command.withSubcommands([
@@ -1440,5 +1620,9 @@ export const threadCommand = Command.make("thread").pipe(
     threadSendCommand,
     threadShowCommand,
     threadConfigureCommand,
+    threadVerifyCommand,
+    threadBlameCommand,
+    threadTimelineCommand,
+    threadCallCommand,
   ]),
 );

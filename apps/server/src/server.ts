@@ -1,3 +1,10 @@
+import * as ProofOfWorkService from "./proof-of-work/ProofOfWorkService.ts";
+import * as AgentBlameService from "./agent-blame/AgentBlameService.ts";
+import * as MultiRepoService from "./multi-repo/MultiRepoService.ts";
+import * as CloudSessionManager from "./cloud-sessions/CloudSessionManager.ts";
+import * as ClaudeCloudAdapter from "./cloud-sessions/adapters/ClaudeCloudAdapter.ts";
+import * as CallModeService from "./call-mode/CallModeService.ts";
+import * as FeatureStorage from "./workspace/FeatureStorage.ts";
 import * as ProviderEventLoggers from "@t3tools/provider-core/server/ProviderEventLoggers";
 import * as DatabaseMigrationProgress from "./persistence/DatabaseMigrationProgress.ts";
 import type { RelayManagedEndpointRuntimeConfig } from "@t3tools/contracts/relay";
@@ -786,6 +793,22 @@ const layerServerRestart = Layer.effect(
 );
 
 const layerRuntimeCoreDependenciesBase = Layer.mergeAll(
+  ProofOfWorkService.layer.pipe(
+    Layer.provide(FeatureStorage.layer),
+    Layer.provide(T3ProjectFileLoader.layer),
+    Layer.provide(ProjectionStoreV2.layer),
+  ),
+  AgentBlameService.layer.pipe(Layer.provide(ProjectionStoreV2.layer)),
+  MultiRepoService.layer.pipe(
+    Layer.provide(layerTaskFolders),
+    Layer.provide(RuntimeLayer.layerProjectService),
+    Layer.provide(ProjectionStoreV2.layer),
+  ),
+  CloudSessionManager.layer.pipe(
+    Layer.provide(FeatureStorage.layer),
+    Layer.provide(ClaudeCloudAdapter.layer),
+  ),
+  CallModeService.layer,
   AgentAwarenessRelay.layer,
   ProviderHostPathWatcher.layer.pipe(Layer.provide(layerDesktopTelemetryReceiver)),
   HeldHooksWaker.layer,

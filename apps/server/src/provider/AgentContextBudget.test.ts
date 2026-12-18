@@ -34,6 +34,13 @@ import * as IssueTrackerRegistry from "../issue/IssueTrackerRegistry.ts";
 import * as McpHttpServer from "../mcp/McpHttpServer.ts";
 import * as McpInvocationContext from "../mcp/McpInvocationContext.ts";
 import * as McpSessionRegistryTestkit from "../mcp/McpSessionRegistry.testkit.ts";
+import * as AgentBlameService from "../agent-blame/AgentBlameService.ts";
+import * as CallModeService from "../call-mode/CallModeService.ts";
+import * as CloudSessionManager from "../cloud-sessions/CloudSessionManager.ts";
+import * as MultiRepoService from "../multi-repo/MultiRepoService.ts";
+import * as ProofOfWorkService from "../proof-of-work/ProofOfWorkService.ts";
+import * as ClaudeCloudAdapter from "../cloud-sessions/adapters/ClaudeCloudAdapter.ts";
+import * as FeatureStorage from "../workspace/FeatureStorage.ts";
 import * as PreviewAutomationBroker from "../mcp/PreviewAutomationBroker.ts";
 import * as MilestoneHub from "../milestones/MilestoneHub.ts";
 import {
@@ -303,9 +310,24 @@ const layerPeersAndHandoff = Layer.mergeAll(
   ThreadIssueService.layer,
 ).pipe(Layer.provideMerge(layerPeerForwarding));
 
+const layerWorkbench = Layer.mergeAll(
+  ProofOfWorkService.layer.pipe(
+    Layer.provide(FeatureStorage.layer),
+    Layer.provide(T3ProjectFileLoader.layer),
+  ),
+  AgentBlameService.layer,
+  CallModeService.layer,
+  CloudSessionManager.layer.pipe(
+    Layer.provide(FeatureStorage.layer),
+    Layer.provide(ClaudeCloudAdapter.layer),
+  ),
+  MultiRepoService.layer,
+).pipe(Layer.provideMerge(layerPeersAndHandoff));
+
 const layerAdvertisedTools = McpHttpServer.layerTools.pipe(
   Layer.provideMerge(McpHttpServer.layerInProcessMcpServer),
   Layer.provide(layerPeersAndHandoff),
+  Layer.provide(layerWorkbench),
 );
 
 const utf8Bytes = (text: string) => Buffer.byteLength(text, "utf8");

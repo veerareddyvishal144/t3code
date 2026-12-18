@@ -1,3 +1,9 @@
+import { WorkbenchError } from "@t3tools/contracts";
+import * as ProofOfWorkService from "./proof-of-work/ProofOfWorkService.ts";
+import * as AgentBlameService from "./agent-blame/AgentBlameService.ts";
+import * as MultiRepoService from "./multi-repo/MultiRepoService.ts";
+import * as CloudSessionManager from "./cloud-sessions/CloudSessionManager.ts";
+import * as CallModeService from "./call-mode/CallModeService.ts";
 import {
   AgentToolsListError,
   GitCommandError,
@@ -3396,6 +3402,13 @@ const layerWsRpc = (
                 Effect.orElseSucceed(() => null),
               );
         const usage = yield* UsageService.UsageService;
+        const proof = yield* ProofOfWorkService.ProofOfWorkService;
+        const blame = yield* AgentBlameService.AgentBlameService;
+        const multiRepo = yield* MultiRepoService.MultiRepoService;
+        const cloudSessions = yield* CloudSessionManager.CloudSessionManager;
+        const callMode = yield* CallModeService.CallModeService;
+        const featureError = (error: { readonly message: string }) =>
+          new WorkbenchError({ message: error.message });
         const worktreeSetupTracker = yield* WorktreeSetupTracker.WorktreeSetupTracker;
         const projectCloneTracker = yield* ProjectCloneTracker.ProjectCloneTracker;
         const repositoryIdentityResolver =
@@ -3606,6 +3619,43 @@ const layerWsRpc = (
         });
 
         const handlers = RemainingWsRpcGroup.of({
+          [WS_METHODS.proofInspect]: (input) =>
+            proof.inspect(input.threadId).pipe(Effect.mapError(featureError)),
+          [WS_METHODS.proofRun]: (input) =>
+            proof.verify(input.threadId).pipe(Effect.mapError(featureError)),
+          [WS_METHODS.agentBlameFile]: (input) =>
+            blame.blameFile(input).pipe(Effect.mapError(featureError)),
+          [WS_METHODS.agentBlameTimeline]: (input) =>
+            blame.getTimeline(input).pipe(Effect.mapError(featureError)),
+          [WS_METHODS.agentBlameRestore]: (input) =>
+            blame.restoreCheckpoint(input).pipe(Effect.mapError(featureError)),
+          [WS_METHODS.multiRepoDiscover]: (input) =>
+            multiRepo.discoverWorkspace(input.projectId).pipe(Effect.mapError(featureError)),
+          [WS_METHODS.multiRepoSave]: (input) =>
+            multiRepo
+              .createWorkspace(input.projectId, input.members)
+              .pipe(Effect.mapError(featureError)),
+          [WS_METHODS.multiRepoDiff]: (input) =>
+            multiRepo.getDiff(input.projectId, input.threadId).pipe(Effect.mapError(featureError)),
+          [WS_METHODS.multiRepoWorktrees]: (input) =>
+            multiRepo
+              .createWorktrees(input.projectId, input.branchName)
+              .pipe(Effect.mapError(featureError)),
+          [WS_METHODS.cloudSessionsList]: (_input) =>
+            cloudSessions.list().pipe(Effect.mapError(featureError)),
+          [WS_METHODS.cloudSessionsStart]: (input) =>
+            cloudSessions.start(input).pipe(Effect.mapError(featureError)),
+          [WS_METHODS.cloudSessionsSteer]: (input) =>
+            cloudSessions.steer(input.id, input.message).pipe(Effect.mapError(featureError)),
+          [WS_METHODS.cloudSessionsForget]: (input) =>
+            cloudSessions.forget(input.id).pipe(Effect.mapError(featureError)),
+          [WS_METHODS.callSnapshot]: (input) =>
+            callMode.snapshot(input.threadId).pipe(Effect.mapError(featureError)),
+          [WS_METHODS.callSend]: (input) =>
+            callMode.send(input.threadId, input.text).pipe(Effect.mapError(featureError)),
+          [WS_METHODS.callRespond]: (input) =>
+            callMode.respond(input).pipe(Effect.mapError(featureError)),
+
           [WS_METHODS.issuesList]: (input) => issues.list(input),
           [WS_METHODS.issuesSummaries]: (input) => issues.summaries(input),
           [WS_METHODS.issuesDetail]: (input) => issues.detail(input),

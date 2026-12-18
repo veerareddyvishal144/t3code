@@ -1,4 +1,6 @@
 import { ChildThreadApprovals } from "./ChildThreadApprovals";
+import { CallModeSheet } from "../call-mode/CallModeSheet";
+import { AppText as Text } from "../../components/ui/AppText";
 import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
 import { useOpenThreadInspector } from "./thread-inspector-navigation";
 import { useSidebarWorkspaceTabs } from "../layout/workspace/useSystemWorkspaceTabBar";
@@ -107,6 +109,7 @@ import {
   AppState,
   Keyboard,
   Platform,
+  Pressable,
   useWindowDimensions,
   View,
   type GestureResponderEvent,
@@ -476,6 +479,7 @@ function ThreadDetailBody(
   // Keep the last input owner through keyboard dismissal, so closing sidebar
   // search cannot briefly lift the composer into the keyboard's closing frame.
   const [composerOwnsKeyboard, setComposerOwnsKeyboard] = useState(false);
+  const [callOpen, setCallOpen] = useState(false);
   if (sidebarSearchActive && composerOwnsKeyboard) setComposerOwnsKeyboard(false);
   const navigation = useNavigation();
   const openLinkedThread = useOpenLinkedThread();
@@ -1612,6 +1616,22 @@ function ThreadDetailBody(
   return (
     <View className="flex-1" onLayout={handleScreenLayout}>
       <ThreadViewEffects threadRef={props.selectedThreadDetailRef} />
+      {!props.draftMode ? (
+        <Pressable
+          accessibilityLabel={gt`Call thread`}
+          className="absolute right-4 top-3 z-40 rounded-full bg-primary px-3 py-1.5"
+          onPress={() => setCallOpen(true)}
+        >
+          <Text className="text-xs font-medium text-primary-foreground">{gt`Call`}</Text>
+        </Pressable>
+      ) : null}
+      {callOpen && !props.draftMode ? (
+        <CallModeSheet
+          environmentId={props.environmentId}
+          threadId={props.selectedThread.id}
+          onClose={() => setCallOpen(false)}
+        />
+      ) : null}
       {!usesNativeWorkspaceColumns ? <NativeLayoutObserver onChange={setScreenMetrics} /> : null}
       {props.draftMode ? (
         props.draftMode.content(
